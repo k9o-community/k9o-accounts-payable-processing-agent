@@ -23,7 +23,7 @@ You need five things in place before you call a route.
 - **The extension is installed and enabled in the project**, with the permissions in [section 3](#3-requirements), and `phi-3-mini` is available to the project.
 - **An operator token** with the role the route needs: `PROJECT_EDITOR` for `POST /invoices/ingest` and `POST /payment-files/generate`; `PROJECT_VIEWER` for the reads; `PROJECT_ADMIN` for the erase.
 - **An admin to approve each proposal** in the platform approval queue. Until an admin approves, the read routes do not return the decision.
-- **The two collections exist.** `ap_invoices` and `ap_payment_files` are created by the install. The agent proposes into them and writes nothing to them directly.
+- **The two collections exist.** `ap_invoices` and `ap_payment_files` exist in the project; the extension does not create them. An operator creates them in the Console (Data > Collections). The agent proposes into them and writes nothing to them directly.
 - **The environment variables set:** `K9O_GATEWAY_URL`, `K9O_PROJECT_SLUG` and `K9O_OPERATOR_TOKEN` ([section 8](#8-placeholders)).
 
 The first route to call is [`POST /invoices/ingest`](api-reference.md#post-invoicesingest). It requires `invoice_id`, `source`, `vendor_id`, `vendor_name`, `is_known_vendor`, `purchase_order` (a string, or `null`), `total_amount_major_units`, `currency`, `line_items`, `invoice_date` and `manager_review_threshold_major_units`. The call answers `queued` with a `pending_change_id`; an admin approves that change in the approval queue, and then [`GET /invoices/:invoice_id/state`](api-reference.md#get-invoicesinvoice_idstate) returns the decision.
